@@ -51,7 +51,7 @@ style: {
 }
 ```
 
-This hash will be marshaled and base64 encoded before writing to model attribute.
+This hash is stored in the model attribute as JSON. A stored value that is not a JSON object, such as the Marshal and base64 format older versions wrote, reads as an empty hash, so its sizes fall back until the attachment is processed again.
 
 `height`, `width`, `image_size` and `aspect_ratio` methods are provided:
 
