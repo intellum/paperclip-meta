@@ -75,7 +75,7 @@ module Paperclip
       def read_meta(style, item)
         if instance.respond_to?(:"#{name}_meta") && instance_read(:meta)
           if (meta = meta_decode(instance_read(:meta)))
-            meta[style] && meta[style][item]
+            meta[style].is_a?(Hash) ? meta[style][item] : nil
           end
         end
       end

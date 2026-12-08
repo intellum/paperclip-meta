@@ -51,7 +51,7 @@ style: {
 }
 ```
 
-This hash is stored in the model attribute as JSON. A stored value that is not a JSON object, such as the Marshal and base64 format older versions wrote, reads as an empty hash, so its sizes fall back until the attachment is processed again.
+Since version 4.0.0, this hash is stored in the model attribute as JSON. Versions before 4.0.0 cannot read it. A stored value that is not a JSON object, such as the Marshal and base64 format older versions wrote, reads as an empty hash, so its sizes fall back until the attachment is processed again.
 
 `height`, `width`, `image_size` and `aspect_ratio` methods are provided:
 
