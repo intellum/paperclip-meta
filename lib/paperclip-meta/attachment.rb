@@ -1,3 +1,5 @@
+require "json"
+
 module Paperclip
   module Meta
     module Attachment
@@ -73,19 +75,26 @@ module Paperclip
       def read_meta(style, item)
         if instance.respond_to?(:"#{name}_meta") && instance_read(:meta)
           if (meta = meta_decode(instance_read(:meta)))
-            meta[style] && meta[style][item]
+            meta[style].is_a?(Hash) ? meta[style][item] : nil
           end
         end
       end
 
-      # Return encoded metadata as String
+      # Return encoded metadata as a JSON String
       def meta_encode(meta)
-        Base64.encode64(Marshal.dump(meta))
+        JSON.generate(meta)
       end
 
-      # Return decoded metadata as Object
+      # Return decoded metadata as a Hash with symbol keys. A stored value that
+      # is not a JSON object, such as one written by Marshal in older versions,
+      # reads as empty: it is never passed to Marshal.load.
       def meta_decode(meta)
-        Marshal.load(Base64.decode64(meta))
+        return {} if meta.blank?
+
+        decoded = JSON.parse(meta, symbolize_names: true, create_additions: false)
+        decoded.is_a?(Hash) ? decoded : {}
+      rescue JSON::ParserError
+        {}
       end
 
       # Retain existing meta values that will not be recalculated when
